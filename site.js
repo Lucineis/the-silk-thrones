@@ -59,12 +59,11 @@ function show(id){const m=by[id],i=M.indexOf(m),pv=M[(i+M.length-1)%M.length],nx
 ${id=="teodor"?'<p class="warn">Save him for last. He gives away the ending of everybody else\'s story.</p>':""}
 <p class="hook">${m.hook}</p><p>${m.about}</p>${url?`<p><a class="btn" href="${url}">Play ${m.name}</a></p>`:""}<q>\u201c${m.quote}\u201d</q>
 ${m.dragon?`<h3>When he's a dragon</h3><p>${m.dragon}.</p><div id="dpic"></div>`:""}
-<h3>Who you are</h3><p>${m.you}. You can be anybody you like, but this is who I play.</p><div id="gpic"></div><p><strong>${g.name}, ${g.job.replace(/^The /,"the ")}.</strong> ${g.look}. Her pet is ${g.pet}.</p>
+
 <h3>Who he's mixed up with</h3><ul class="pties">${Object.keys(m.ties).map(k=>`<li>${nm(k)} ${m.ties[k]}</li>`).join("")}</ul>
 <div class="nav2"><button class="btn" data-man="${pv.id}">Back to ${pv.name}</button><button class="btn" data-man="${nx.id}">On to ${nx.name}</button></div></div></div>`;
   if(!D.open)D.showModal();D.scrollTop=0;document.title=m.name+", "+m.title.replace(/^The /,"the ")+" | The Silk Thrones";
   fill(D.querySelector(".arch"),450);
-  pic("img/girls/"+id,g.name,im=>{im.className="pimg";const b=$("#gpic");if(b&&location.hash=="#"+id)b.append(im)});
   if(m.dragon)pic("img/dragons/"+id,m.name+" as a dragon",im=>{im.className="pimg";const b=$("#dpic");if(b&&location.hash=="#"+id)b.append(im)})}
 function route(){const h=location.hash.slice(1);if(by[h])show(h);else if(D.open)D.close()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-man]");if(b)location.hash=b.dataset.man});
