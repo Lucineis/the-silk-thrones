@@ -97,3 +97,17 @@ dialog::backdrop{background:#04191fe0}
 @media(min-width:760px){.men{grid-template-columns:repeat(3,1fr);gap:44px 30px}.hall .top{max-width:720px}.two{grid-template-columns:1fr 1fr;gap:56px}.pg{grid-template-columns:330px 1fr;padding:50px 46px 70px;gap:46px}dialog{height:auto;max-height:94dvh}.pg .arch{position:sticky;top:40px}.pg .left{height:100%}section{padding:96px 0}.hall{padding:120px 0 100px}}
 @media(min-width:1000px){.men{grid-template-columns:repeat(4,1fr)}.azmarah .men,.lysmere .men,.verdane .men,.vostrel .men{grid-template-columns:repeat(3,1fr);gap:50px 64px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* === backgrounds === */
+/* every kingdom has its own weave, with lamplight on it */
+.azmarah{--weave:url(img/bg/azmarah.svg) 50% 0}.lysmere{--weave:url(img/bg/lysmere.svg) 50% 0}.verdane{--weave:url(img/bg/verdane.svg) 50% 0}.vostrel{--weave:url(img/bg/vostrel.svg) 50% 0}.ashkarra{--weave:url(img/bg/ashkarra.svg) 50% 0}.roundhall{--weave:url(img/bg/roundhall.svg) 50% 0}
+.hall,dialog{background:radial-gradient(56rem 40rem at 50% 14%,color-mix(in srgb,var(--silk) 55%,transparent),transparent 74%),linear-gradient(90deg,#00000040,#0000 20% 80%,#00000040),linear-gradient(#0000 60%,#0000004d),var(--weave) var(--bg)}
+.hall.vostrel,dialog.vostrel{background:radial-gradient(56rem 40rem at 50% 14%,#fffffff2,transparent 74%),linear-gradient(#0000 55%,#6f8fbd59),var(--weave) var(--bg)}
+#plan{background:radial-gradient(56rem 36rem at 70% 40%,#1f8a7a80,transparent 74%),linear-gradient(#0000 60%,#04191f80),url(img/bg/screen.svg) 50% 0 var(--bg)}
+#who{background:radial-gradient(56rem 36rem at 50% 20%,#a83478a6,transparent 74%),linear-gradient(#0000 60%,#2a062080),url(img/bg/plum.svg) 50% 0 var(--bg)}
+#nights{padding-top:230px;background:url(img/bg/lanterns.svg) 50% 0/760px 260px repeat-x,radial-gradient(50rem 30rem at 50% 0,#1d6f6a99,transparent 74%),url(img/bg/night.svg) 50% 0 var(--bg)}
+#trail{background:radial-gradient(56rem 40rem at 50% 20%,#ffe39acc,transparent 74%),linear-gradient(#0000 60%,#b5701f59),url(img/bg/gold.svg) 50% 0 var(--bg)}
+#ties{background:radial-gradient(56rem 40rem at 35% 40%,#1f8a7a80,transparent 74%),linear-gradient(#0000 60%,#04191f80),url(img/bg/screen.svg) 50% 0 var(--bg)}
+#who .chips:not(.small) button:not([aria-pressed=true]){background:#430d2e;box-shadow:inset 0 0 0 1.5px #b45a85}
+#secrets{background:radial-gradient(56rem 40rem at 50% 0,#8a2f8080,transparent 74%),linear-gradient(#0000 60%,#1f082099),url(img/bg/roundhall.svg) 50% 0 var(--bg)}
+footer{background:linear-gradient(#1f0820b3,#1f0820e6),url(img/bg/screen.svg) 50% 0 #1f0820}
