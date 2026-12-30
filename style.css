@@ -111,3 +111,4 @@ dialog::backdrop{background:#04191fe0}
 #who .chips:not(.small) button:not([aria-pressed=true]){background:#430d2e;box-shadow:inset 0 0 0 1.5px #b45a85}
 #secrets{background:radial-gradient(56rem 40rem at 50% 0,#8a2f8080,transparent 74%),linear-gradient(#0000 60%,#1f082099),url(img/bg/roundhall.svg) 50% 0 var(--bg)}
 footer{background:linear-gradient(#1f0820b3,#1f0820e6),url(img/bg/screen.svg) 50% 0 #1f0820}
+dialog{background:radial-gradient(56rem 40rem at 50% 14%,color-mix(in srgb,var(--silk) 38%,transparent),transparent 74%),linear-gradient(color-mix(in srgb,var(--bg) 72%,transparent),color-mix(in srgb,var(--bg) 72%,transparent)),var(--weave) var(--bg)}
