@@ -15,15 +15,15 @@ $("#halls").innerHTML=HALLS.map(h=>`<section class="hall ${h.id}" id="hall-${h.i
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);fill(e.target,250)}}),{rootMargin:"60px"});
 document.querySelectorAll("#halls .arch").forEach(a=>io.observe(a));
 
-// floor plan
-const room=(id,d,c,x,y,t)=>`<a href="#hall-${id}" aria-label="${H[id].name}"><path class="rm" d="${d}" fill="${c}"${id=="ashkarra"?' stroke-dasharray="9 7"':""}/><text x="${x}" y="${y}">${t}</text></a>`;
-$("#map").innerHTML=`<svg viewBox="0 0 480 480" role="group" aria-label="Floor plan of the palace"><circle cx="240" cy="240" r="236" fill="#17706c"/><circle cx="240" cy="240" r="226" fill="none" stroke="#5bb8ae" stroke-width="2" stroke-dasharray="26 14"/><circle cx="240" cy="240" r="212" fill="#0b3f3a"/>`
-+room("vostrel","M165 178V82Q168 58 240 34Q312 58 315 82V178z","#466494",240,112,"Vostrel")
-+room("azmarah","M165 302V398Q168 422 240 446Q312 422 315 398V302z","#b0620f",240,386,"Azmarah")
-+room("verdane","M178 165H82Q58 168 34 240Q58 312 82 315H178z","#4d7325",100,248,"Verdane")
-+room("lysmere","M302 165H398Q422 168 446 240Q422 312 398 315H302z","#13707e",378,248,"Lysmere")
-+room("ashkarra","M320 160V58Q430 70 448 160z","#8f1a18",377,132,"Ashkarra")
-+`<a href="#hall-roundhall" aria-label="The Round Hall"><circle class="rm" cx="240" cy="240" r="76" fill="#6d1f60"/><text x="240" y="236">The Round</text><text x="240" y="262">Hall</text></a></svg>`;
+// floor plan, painted. Each hall is a shape traced over the picture (1254 x 1254)
+const room=(id,d,x,y,t,w)=>`<a href="#hall-${id}" aria-label="${H[id].name}"><path class="rm" d="${d}"/><g transform="translate(${x} ${y})"><rect x="${-w/2}" y="-40" width="${w}" height="76" rx="38"/><text y="22">${t}</text></g></a>`;
+$("#map").innerHTML=`<svg viewBox="0 0 1254 1254" role="group" aria-label="Floor plan of the palace"><image href="img/map.jpg" width="1254" height="1254"/>`
++room("vostrel","M205 170L340 90 430 40 560 0H700L840 45 868 150 880 235 800 330 700 300H570L460 335 400 300H205z",540,262,"Vostrel",250)
++room("azmarah","M300 850L410 800H850L950 850 1000 1000 990 1080 860 1170H400L270 1080 255 960z",627,1120,"Azmarah",290)
++room("verdane","M10 520L45 400 130 330 330 320 440 400 400 560 440 690 330 810H170L30 740z",210,760,"Verdane",270)
++room("lysmere","M1245 520L1210 400 1130 330 910 320 815 400 850 560 815 690 920 830H1090L1240 740z",1050,630,"Lysmere",270)
++room("ashkarra","M900 90L1060 5H1254V280L900 300 880 200z",1080,250,"Ashkarra",290)
++`<a href="#hall-roundhall" aria-label="The Round Hall"><circle class="rm" cx="626" cy="572" r="196"/><g transform="translate(626 716)"><rect x="-200" y="-40" width="400" height="76" rx="38"/><text y="22">The Round Hall</text></g></a></svg>`;
 
 // finder
 let role="wife",mood="any";
