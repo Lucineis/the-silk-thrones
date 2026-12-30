@@ -10,8 +10,13 @@ const arch=id=>`<span class="arch" data-pic="${id}"><i><span class="cur a"></spa
 const known={};
 function fill(a,wait){const id=a.dataset.pic;if(known[id]===0)return;pic("img/men/"+id,by[id].name,im=>{known[id]=1;a.querySelector("i").prepend(im);setTimeout(()=>a.classList.add("open"),wait)},()=>{known[id]=0})}
 
+// Moving banners: a still picture first, and it only plays while you can see it
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const ban=(id,alt)=>`<video class="ban" muted loop playsinline preload="none" width="960" height="320" poster="img/banners/${id}.jpg" src="img/banners/${id}.mp4" role="img" aria-label="${alt}"></video>`;
+const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;v.muted=true;if(e.isIntersecting&&!still){const p=v.play();p&&p.catch(()=>{})}else v.pause()}),{rootMargin:"80px"});
 // halls
-$("#halls").innerHTML=HALLS.map(h=>`<section class="hall ${h.id}" id="hall-${h.id}"><div class="wrap"><div class="top"><h2>${h.name}</h2><p class="sub">${h.sub}</p><p>${h.text}</p></div><div class="men">${M.filter(m=>m.hall==h.id).map(m=>`<button class="man" data-man="${m.id}">${arch(m.id)}<b>${m.name}</b><span class="t">${m.title}</span></button>`).join("")}</div></div></section>`).join("");
+$("#halls").innerHTML=HALLS.map(h=>`<section class="hall ${h.id}" id="hall-${h.id}"><div class="wrap">${h.id=="roundhall"?"":ban(h.id,"The men of "+h.name)}<div class="top"><h2${h.id=="roundhall"?"":` class="vh"`}>${h.name}</h2><p class="sub">${h.sub}</p><p>${h.text}</p></div><div class="men">${M.filter(m=>m.hall==h.id).map(m=>`<button class="man" data-man="${m.id}">${arch(m.id)}<b>${m.name}</b><span class="t">${m.title}</span></button>`).join("")}</div></div></section>`).join("");
+document.querySelectorAll("#halls .ban").forEach(v=>vo.observe(v));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);fill(e.target,250)}}),{rootMargin:"60px"});
 document.querySelectorAll("#halls .arch").forEach(a=>io.observe(a));
 
@@ -55,7 +60,7 @@ $("#wheel").addEventListener("click",pickW);$("#wheel").addEventListener("keydow
 const D=$("#prof");
 function show(id){const m=by[id],i=M.indexOf(m),pv=M[(i+M.length-1)%M.length],nx=M[(i+1)%M.length],g=m.girl,url=(window.BOT_LINKS||{})[id];
   D.className=m.hall;
-  $("#pbody").innerHTML=`<div class="pg"><div class="left">${arch(id)}</div><div><h2 id="pname">${m.name}</h2><p class="tt">${m.title}, ${H[m.hall].name.replace("The R","the R")}<br>${/^\d+$/.test(m.age)?"Age "+m.age:"Age: "+m.age}${m.married?", married":""}</p>
+  $("#pbody").innerHTML=`<div class="pban">${ban(id,m.name+", "+m.title.replace(/^The /,"the "))}</div><div class="pg"><div class="left">${arch(id)}</div><div><h2 id="pname" class="vh">${m.name}</h2><p class="tt">${m.title}, ${H[m.hall].name.replace("The R","the R")}<br>${/^\d+$/.test(m.age)?"Age "+m.age:"Age: "+m.age}${m.married?", married":""}</p>
 ${id=="teodor"?'<p class="warn">Save him for last. He gives away the ending of everybody else\'s story.</p>':""}
 <p class="hook">${m.hook}</p><p>${m.about}</p>${url?`<p><a class="btn" href="${url}">Play ${m.name}</a></p>`:""}<q>\u201c${m.quote}\u201d</q>
 ${m.dragon?`<h3>When he's a dragon</h3><p>${m.dragon}.</p><div id="dpic"></div>`:""}
@@ -63,7 +68,7 @@ ${m.dragon?`<h3>When he's a dragon</h3><p>${m.dragon}.</p><div id="dpic"></div>`
 <h3>Who he's mixed up with</h3><ul class="pties">${Object.keys(m.ties).map(k=>`<li>${nm(k)} ${m.ties[k]}</li>`).join("")}</ul>
 <div class="nav2"><button class="btn" data-man="${pv.id}">Back to ${pv.name}</button><button class="btn" data-man="${nx.id}">On to ${nx.name}</button></div></div></div>`;
   if(!D.open)D.showModal();D.scrollTop=0;document.title=m.name+", "+m.title.replace(/^The /,"the ")+" | The Silk Thrones";
-  fill(D.querySelector(".arch"),450);
+  vo.observe(D.querySelector(".ban"));fill(D.querySelector(".arch"),450);
   if(m.dragon)pic("img/dragons/"+id,m.name+" as a dragon",im=>{im.className="pimg";const b=$("#dpic");if(b&&location.hash=="#"+id)b.append(im)})}
 function route(){const h=location.hash.slice(1);if(by[h])show(h);else if(D.open)D.close()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-man]");if(b)location.hash=b.dataset.man});
