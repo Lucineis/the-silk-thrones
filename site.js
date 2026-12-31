@@ -8,7 +8,7 @@ function pic(path,alt,ok,no,i){i=i||0;if(i>=EXT.length){no&&no();return}
   const im=new Image();im.alt=alt;im.onload=()=>ok(im);im.onerror=()=>pic(path,alt,ok,no,i+1);im.src=path+"."+EXT[i]}
 const arch=id=>`<span class="arch" data-pic="${id}"><i><span class="cur a"></span><span class="cur b"></span><span class="em">${ic(id)}</span></i></span>`;
 const known={};
-function fill(a,wait){const id=a.dataset.pic;if(known[id]===0)return;pic("img/men/"+id,by[id].name,im=>{known[id]=1;a.querySelector("i").prepend(im);setTimeout(()=>a.classList.add("open"),wait)},()=>{known[id]=0})}
+function fill(a,wait){const id=a.dataset.pic;if(known[id]===0)return;pic("img/arch/"+id,by[id].name,im=>{known[id]=1;a.querySelector("i").prepend(im);setTimeout(()=>a.classList.add("open"),wait)},()=>{known[id]=0})}
 
 // Moving banners: a still picture first, and it only plays while you can see it
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
