@@ -10,6 +10,7 @@ The website for my kings and sultans bot series: https://lucineis.github.io/the-
 
 - His picture: `img/men/samir.jpg`
 - The girl who goes with him: `img/girls/samir.jpg` (use his name, not hers)
+- A hall: `img/rooms/azmarah.jpg` and a smaller `img/rooms/azmarah-phone.jpg`
 - His dragon form: `img/dragons/lazlo.jpg`
 
 `.png` and `.webp` work too.
