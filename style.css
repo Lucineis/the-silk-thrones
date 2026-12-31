@@ -137,3 +137,9 @@ h1{text-shadow:0 3px 0 #7a3d0d,0 0 26px #04191f,0 0 50px #04191f}
 html,a,button,summary,label,input,[role=button]{touch-action:manipulation}
 /* these are already framed around each face */
 .arch img{object-position:50% 0}
+
+
+/* === nights only: no white sections, easy on the eyes in a dark room === */
+.vostrel{--bg:#1a2a4a;--ink:#e9f1fc;--head:#bcd6fa}
+.hall.vostrel,dialog.vostrel{background:radial-gradient(56rem 40rem at 50% 14%,#3f5f96,transparent 74%),linear-gradient(#0000 55%,#0a142c80),var(--weave) var(--bg);background-blend-mode:normal,normal,multiply}
+#trail{--bg:#5c3b0b;--ink:#fff3d6;--head:#ffd76a;background:radial-gradient(56rem 40rem at 50% 20%,#8a5c17,transparent 74%),linear-gradient(#0000 60%,#2a180559),url(img/bg/gold.svg) 50% 0 var(--bg);background-blend-mode:normal,normal,multiply}#trail ol b,#trail li:before,#trail li::marker,#trail .n{color:#ffd76a}
