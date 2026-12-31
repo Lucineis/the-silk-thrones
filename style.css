@@ -130,3 +130,6 @@ h1{text-shadow:0 3px 0 #7a3d0d,0 0 26px #04191f,0 0 50px #04191f}
 .pban+.pg{padding-top:24px}
 @media(max-width:759px){.hall .ban{width:calc(100% + 28px);margin:0 -14px 24px}}
 @media(min-width:760px){.pban{padding:76px 46px 0}.pban+.pg{padding-top:36px}}
+
+/* the painted bottle, straight off the bar */
+.tobar>img{flex:none;width:auto;height:124px;margin:0 0 -1px;border:0;border-radius:0;box-shadow:none;background:none;filter:drop-shadow(0 3px 5px #0007);transition:transform .25s}.tobar:hover>img{transform:rotate(-5deg) translateY(-4px)}
