@@ -123,7 +123,7 @@ h1{text-shadow:0 3px 0 #7a3d0d,0 0 26px #04191f,0 0 50px #04191f}
 
 /* moving banners */
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.ban{display:block;width:100%;height:auto;aspect-ratio:3/1;background:var(--bg)}
+.ban{display:block;width:100%;height:auto;aspect-ratio:3/1;border-radius:6px;background:var(--bg)}
 .hall .ban{margin:0 auto 30px;box-shadow:0 10px 34px #0006}
 .hall .vh+.sub{margin-top:0}
 .pban{padding:74px 14px 0}
@@ -150,3 +150,4 @@ html,a,button,summary,label,input,[role=button]{touch-action:manipulation}
 .hall.has .wrap{position:relative;margin-top:-9vw}
 @media(min-width:760px){.hall.has .wrap{margin-top:-150px}}
 .hall.roundhall.has .wrap{margin-top:-14px}@media(min-width:760px){.hall.roundhall.has .wrap{margin-top:-40px}}
+.hall .ban{aspect-ratio:12/5}
