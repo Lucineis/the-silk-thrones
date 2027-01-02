@@ -12,7 +12,7 @@ function fill(a,wait){const id=a.dataset.pic;if(known[id]===0)return;pic("img/ar
 
 // Moving banners: a still picture first, and it only plays while you can see it
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const ban=(id,alt)=>`<video class="ban" muted loop playsinline preload="none" width="960" height="${H[id]?400:320}" poster="img/banners/${id}.jpg?v=3" src="img/banners/${id}.mp4?v=3" role="img" aria-label="${alt}"></video>`;
+const ban=(id,alt)=>`<video class="ban" muted loop playsinline preload="none" width="960" height="${H[id]?400:320}" poster="img/banners/${id}.jpg?v=3" src="img/banners/${id}${H[id]&&innerWidth>999?"-xl":""}.mp4?v=3" role="img" aria-label="${alt}"></video>`;
 const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;v.muted=true;if(e.isIntersecting&&!still){const p=v.play();p&&p.catch(()=>{})}else v.pause()}),{rootMargin:"80px"});
 // halls
 // Painted rooms: add a hall's id here once img/rooms/<id>.jpg and <id>-phone.jpg are uploaded
